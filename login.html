@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="เข้าสู่ระบบ — Homework Tracker">
+    <title>เข้าสู่ระบบ — Homework Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#a855f7">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+
+<body data-page="login">
+    <div class="login-wrapper">
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="login-logo">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                    <path d="M8 7h6M8 11h8" />
+                </svg>
+                <h1>Homework Tracker</h1>
+                <p>จัดการการบ้านอย่างมีระเบียบ</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">เข้าสู่ระบบ</button>
+                <button class="auth-tab" data-tab="signup">สมัครสมาชิก</button>
+                <div class="tab-indicator"></div>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form active" id="login-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="login-user">ชื่อผู้ใช้</label>
+                    <div class="input-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <input type="text" id="login-user" placeholder="ชื่อผู้ใช้ของคุณ" autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">รหัสผ่าน</label>
+                    <div class="input-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        <input type="password" id="login-pass" placeholder="รหัสผ่านของคุณ">
+                    </div>
+                </div>
+                <div class="auth-error" id="login-error"></div>
+                <button type="submit" class="btn btn-primary btn-full">เข้าสู่ระบบ</button>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form class="auth-form" id="signup-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="signup-user">ชื่อผู้ใช้</label>
+                    <div class="input-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <input type="text" id="signup-user" placeholder="ตั้งชื่อผู้ใช้" autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-pass">รหัสผ่าน</label>
+                    <div class="input-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        <input type="password" id="signup-pass" placeholder="ตั้งรหัสผ่าน (4+ ตัว)">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">ยืนยันรหัสผ่าน</label>
+                    <div class="input-icon">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            <circle cx="12" cy="16" r="1" />
+                        </svg>
+                        <input type="password" id="signup-confirm" placeholder="กรอกรหัสผ่านอีกครั้ง">
+                    </div>
+                </div>
+                <div class="auth-error" id="signup-error"></div>
+                <button type="submit" class="btn btn-primary btn-full">สมัครสมาชิก</button>
+            </form>
+        </div>
+
+        <!-- Floating particles -->
+        <div class="login-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.log('SW Registration Failed', err));
+            });
+        }
+    </script>
+    <script>
+        // If already logged in, go to home
+        if (Auth.isLoggedIn()) window.location.href = 'index.html';
+
+        // Tab switching
+        const tabs = document.querySelectorAll('.auth-tab');
+        const forms = document.querySelectorAll('.auth-form');
+        const indicator = document.querySelector('.tab-indicator');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+                tabs.forEach(t => t.classList.toggle('active', t === tab));
+                forms.forEach(f => f.classList.toggle('active', f.id === target + '-form'));
+                indicator.style.transform = target === 'signup' ? 'translateX(100%)' : 'translateX(0)';
+                document.querySelectorAll('.auth-error').forEach(e => e.textContent = '');
+            });
+        });
+
+        // Login
+        document.getElementById('login-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const errEl = document.getElementById('login-error');
+            const user = document.getElementById('login-user').value;
+            const pass = document.getElementById('login-pass').value;
+            const result = Auth.login(user, pass);
+            if (result.ok) {
+                Theme.init(); // reload theme for this user
+                window.location.href = 'index.html';
+            } else {
+                errEl.textContent = result.msg;
+                errEl.classList.add('shake');
+                setTimeout(() => errEl.classList.remove('shake'), 500);
+            }
+        });
+
+        // Sign Up
+        document.getElementById('signup-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const errEl = document.getElementById('signup-error');
+            const user = document.getElementById('signup-user').value;
+            const pass = document.getElementById('signup-pass').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            if (pass !== confirm) {
+                errEl.textContent = 'รหัสผ่านไม่ตรงกัน';
+                errEl.classList.add('shake');
+                setTimeout(() => errEl.classList.remove('shake'), 500);
+                return;
+            }
+            const result = Auth.signUp(user, pass);
+            if (result.ok) {
+                Theme.init();
+                window.location.href = 'index.html';
+            } else {
+                errEl.textContent = result.msg;
+                errEl.classList.add('shake');
+                setTimeout(() => errEl.classList.remove('shake'), 500);
+            }
+        });
+    </script>
+</body>
+
+</html>

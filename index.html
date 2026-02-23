@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Homework Tracker — จัดการการบ้านและติดตามงานทุกวิชาอย่างเป็นระเบียบ">
+    <title>Homework Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#a855f7">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+
+<body data-page="home">
+    <div id="header-placeholder"></div>
+
+    <main>
+        <h1 class="page-title">📚 วิชาทั้งหมด</h1>
+        <p class="page-subtitle">เลือกวิชาเพื่อดูรายละเอียดงาน หรือเพิ่มวิชาใหม่</p>
+        <div class="card-grid" id="subject-grid"></div>
+    </main>
+
+    <!-- Add Subject Modal -->
+    <div class="modal-overlay" id="add-modal">
+        <div class="modal">
+            <h2>➕ เพิ่มวิชาใหม่</h2>
+            <div class="form-group">
+                <label for="subject-name">ชื่อวิชา</label>
+                <input type="text" id="subject-name" placeholder="เช่น คณิตศาสตร์, วิทยาศาสตร์..." autocomplete="off">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="modal-cancel">ยกเลิก</button>
+                <button class="btn btn-primary" id="modal-save">บันทึก</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.log('SW Registration Failed', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
